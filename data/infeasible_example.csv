@@ -1,0 +1,8 @@
+max_events,2
+swimmer,50 FR,100 BK,200 FR,100 BR
+spots,2,2,2,2
+A,0,0,1,3
+B,1,0,0,injured
+C,injured,injured,injured,injured
+D,0,1,1,injured
+E,1,1,3,injured
