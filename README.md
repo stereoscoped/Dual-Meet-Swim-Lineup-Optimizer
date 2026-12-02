@@ -42,13 +42,13 @@ E,1,1,3,0
 
 What goes in each swimmer cell:
 
-- `0` - preferred event (no penalty)
-- `1` - acceptable
-- `3` - weak event
+- a whole number - the penalty for putting that swimmer in that event
 - `injured` - can't swim it because of an injury
 - blank - doesn't swim that event
 
-Lower is better. The program tries to get the total penalty as close to 0 as possible. Weak is 3 instead of 2 so that one weak swim costs more than two acceptable ones, which makes the program avoid weak swims.
+Penalties can use any range you want, like 0-3 or 0-10. Lower is better, and 0 means no penalty. The program adds up the penalties for the whole lineup and tries to get the total as low as possible.
+
+The gaps between numbers matter. `writeup_example.csv` uses 0 = preferred, 1 = acceptable, 3 = weak. Weak is 3 instead of 2 so that one weak swim costs more than two acceptable ones, which makes the program avoid weak swims. A bigger range lets you rank swimmers more precisely, for example showing that one swimmer is faster than another in the same event.
 
 A blank cell and `injured` both keep the swimmer out of that event. Be careful: if you leave a cell blank by accident, that swimmer is never considered for that event.
 
@@ -56,6 +56,6 @@ A blank cell and `injured` both keep the swimmer out of that event. Be careful: 
 
 The program only knows an event is a relay if its name has the word "Relay" in it, like `200 FR Relay` (capitals don't matter). Abbreviations like `200 FRR` or `200 FR R` won't work. Those get treated as a normal event, so the relay rules below are skipped.
 
-For a relay, `spots` is the number of swimmers, not the number of relay teams. One relay team is 4 spots.
+For a relay, `spots` is the number of swimmers, not the number of relay teams. One relay team is 4 spots. The relay has its own column, so its penalties are separate from the 50 FR or any other event.
 
-To have more than one relay team in the same event, multiply: 2 relays = 8 spots, 3 relays = 12 spots. No swimmer can be on two relay teams, since each spot in an event has to be a different swimmer. The output splits them into the A relay, B relay, and so on. `sample_meet.csv` has an A and a B relay. Swimmers with the lowest penalties go on the A relay, then the B relay, and so on.
+To have more than one relay team in the same event, multiply: 2 relays = 8 spots, 3 relays = 12 spots. No swimmer can be on two relay teams, since each spot in an event has to be a different swimmer. The output splits them into the A relay, B relay, and so on. Swimmers with the lowest penalties go on the A relay, then the B relay, and so on.
