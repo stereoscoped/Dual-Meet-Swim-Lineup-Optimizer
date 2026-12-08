@@ -19,12 +19,12 @@ To use the desktop GUI, run:
 python3 gui.py
 ```
 
-Choose a meet CSV, optionally choose a rankings CSV, and select **Optimize lineup** to see the final lineup and penalty.
+Choose a meet CSV and select **Optimize lineup** to see the final lineup and penalty. The GUI uses the penalties and eligibility in the meet file.
 
 To use event rankings as penalties, provide a meet CSV and a separate rankings CSV:
 
 ```
-python3 demo.py data/sample_meet.csv --rankings data/rankings.csv
+python3 demo.py data/sample_meet.csv --rankings path/to/rankings.csv
 ```
 
 The rankings CSV needs `swimmer`, `event`, and `rank` columns, for example:
