@@ -13,6 +13,14 @@ python3 demo.py data/writeup_example.csv
 
 The other examples are `data/sample_meet.csv` and `data/infeasible_example.csv`. The infeasible one shows what happens when no valid lineup exists.
 
+To use the desktop GUI, run:
+
+```
+python3 gui.py
+```
+
+Choose a meet CSV, optionally choose a rankings CSV, and select **Optimize lineup** to see the final lineup and penalty.
+
 To use event rankings as penalties, provide a meet CSV and a separate rankings CSV:
 
 ```
@@ -38,6 +46,7 @@ The rankings CSV is supplied by the user; the program does not connect to SwimCl
 - `repair.py` - iterative repair to lower the penalty
 - `rankings.py` - loads event rankings and applies them as penalties
 - `demo.py` - runs everything and prints the results
+- `gui.py` - provides a basic Tkinter desktop interface
 - `data/` - example meets
 
 ## Meet files
