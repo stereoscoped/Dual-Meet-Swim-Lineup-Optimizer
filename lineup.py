@@ -30,7 +30,7 @@ def load_meet(path):
     spots = swimmers needed per event (a relay is 4 per relay team).
     Cell = penalty (lower is better), "injured", or blank (can't swim it).
     """
-    with open(path, newline="") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         rows = [r for r in csv.reader(f) if r]
 
     max_events = int(rows[0][1])
@@ -119,7 +119,10 @@ def Lineup(meet, solver):
 
     for var, event in event_of.items():
         # reversed: the solver tries the LAST value first, so this tries roster order
-        problem.addVariable(var, list(reversed(make_domain(meet, event))))
+        domain = make_domain(meet, event)
+        if not domain:
+            return []
+        problem.addVariable(var, list(reversed(domain)))
 
     for event in meet["events"]:
         same_event = [v for v in event_of if event_of[v] == event]

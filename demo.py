@@ -6,10 +6,12 @@ Usage:  python3 demo.py data/writeup_example.csv
 Matthew So
 """
 
+import argparse
 import sys
 from constraint import BacktrackingSolver
 from lineup import load_meet, Lineup, make_variables, make_domain
 from repair import iterative_repair, penalty, is_valid
+from rankings import apply_rankings, load_rankings
 
 
 def print_lineup(meet, lineup):
@@ -28,7 +30,23 @@ def print_lineup(meet, lineup):
     print(f"  Total penalty: {penalty(meet, lineup)}")
 
 
-meet = load_meet(sys.argv[1] if len(sys.argv) > 1 else "data/writeup_example.csv")
+parser = argparse.ArgumentParser(description="Optimize a dual-meet swim lineup.")
+parser.add_argument("meet_csv", nargs="?", default="data/writeup_example.csv")
+parser.add_argument(
+    "--rankings",
+    metavar="CSV",
+    help="apply 1-based swimmer/event ranks from a CSV as penalties",
+)
+args = parser.parse_args()
+
+meet = load_meet(args.meet_csv)
+if args.rankings:
+    rankings = load_rankings(args.rankings)
+    applied, skipped_injured = apply_rankings(meet, rankings)
+    print(f"Applied rank penalties to {applied} swimmer-event entries.")
+    if skipped_injured:
+        print(f"Ignored {skipped_injured} ranked entries blocked by injuries.")
+
 print(f"\n{meet['name']}  (max {meet['max_events']} events per swimmer)")
 
 print("\nDomains after removing injured/ineligible swimmers:")
