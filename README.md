@@ -13,10 +13,30 @@ python3 demo.py data/writeup_example.csv
 
 The other examples are `data/sample_meet.csv` and `data/infeasible_example.csv`. The infeasible one shows what happens when no valid lineup exists.
 
+To use event rankings as penalties, provide a meet CSV and a separate rankings CSV:
+
+```
+python3 demo.py data/sample_meet.csv --rankings data/rankings.csv
+```
+
+The rankings CSV needs `swimmer`, `event`, and `rank` columns, for example:
+
+```
+swimmer,event,rank
+Matthew,50 FR,1
+Stefano,50 FR,2
+Quinn,100 BK,1
+```
+
+Ranks are 1-based: rank 1 becomes penalty 0, rank 2 becomes penalty 1, and so on. Tied ranks receive the same penalty. The meet CSV still supplies the event list, spots, roster, and injuries; its existing penalty values are replaced. A swimmer/event omitted from the rankings CSV is not eligible for that event. Swimmer and event names must exactly match the meet CSV. Injuries in the meet CSV remain in effect, and ranked entries for injured swimmers are ignored.
+
+The rankings CSV is supplied by the user; the program does not connect to SwimCloud or USA Swimming.
+
 ## Files
 
 - `lineup.py` - builds the CSP and finds a valid lineup
 - `repair.py` - iterative repair to lower the penalty
+- `rankings.py` - loads event rankings and applies them as penalties
 - `demo.py` - runs everything and prints the results
 - `data/` - example meets
 
