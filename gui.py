@@ -6,7 +6,6 @@ from tkinter import filedialog, messagebox, ttk
 from constraint import BacktrackingSolver
 
 from lineup import Lineup, load_meet, make_domain, make_variables
-from rankings import apply_rankings, load_rankings
 from repair import iterative_repair, is_valid, penalty
 
 
@@ -41,19 +40,12 @@ def format_lineup(meet, lineup):
     return "\n".join(lines)
 
 
-def optimize_meet(meet_path, rankings_path=None):
+def optimize_meet(meet_path):
     """Run the existing optimizer and return user-facing results."""
     meet = load_meet(meet_path)
     lines = [
         f"{meet['name']} (max {meet['max_events']} events per swimmer)",
     ]
-
-    if rankings_path:
-        rankings = load_rankings(rankings_path)
-        applied, skipped_injured = apply_rankings(meet, rankings)
-        lines.append(f"Applied rank penalties to {applied} swimmer-event entries.")
-        if skipped_injured:
-            lines.append(f"Ignored {skipped_injured} ranked entries blocked by injuries.")
 
     result = Lineup(meet, BacktrackingSolver(forwardcheck=True))
     if not result:
@@ -80,12 +72,11 @@ class OptimizerApp:
         self.root.minsize(600, 400)
 
         self.meet_path = tk.StringVar()
-        self.rankings_path = tk.StringVar()
 
         frame = ttk.Frame(root, padding=12)
         frame.pack(fill=tk.BOTH, expand=True)
         frame.columnconfigure(1, weight=1)
-        frame.rowconfigure(3, weight=1)
+        frame.rowconfigure(2, weight=1)
 
         ttk.Label(frame, text="Meet CSV").grid(row=0, column=0, sticky=tk.W, padx=(0, 8), pady=4)
         ttk.Entry(frame, textvariable=self.meet_path).grid(row=0, column=1, sticky=tk.EW, pady=4)
@@ -93,24 +84,14 @@ class OptimizerApp:
             row=0, column=2, padx=(8, 0), pady=4
         )
 
-        ttk.Label(frame, text="Rankings CSV (optional)").grid(
-            row=1, column=0, sticky=tk.W, padx=(0, 8), pady=4
-        )
-        ttk.Entry(frame, textvariable=self.rankings_path).grid(
-            row=1, column=1, sticky=tk.EW, pady=4
-        )
-        ttk.Button(frame, text="Browse...", command=self._browse_rankings).grid(
-            row=1, column=2, padx=(8, 0), pady=4
-        )
-
         ttk.Button(frame, text="Optimize lineup", command=self._run).grid(
-            row=2, column=0, columnspan=3, sticky=tk.EW, pady=(8, 12)
+            row=1, column=0, columnspan=3, sticky=tk.EW, pady=(8, 12)
         )
 
         self.output = tk.Text(frame, wrap=tk.WORD, height=16, state=tk.DISABLED)
-        self.output.grid(row=3, column=0, columnspan=3, sticky=tk.NSEW)
+        self.output.grid(row=2, column=0, columnspan=3, sticky=tk.NSEW)
         scrollbar = ttk.Scrollbar(frame, orient=tk.VERTICAL, command=self.output.yview)
-        scrollbar.grid(row=3, column=3, sticky=tk.NS)
+        scrollbar.grid(row=2, column=3, sticky=tk.NS)
         self.output.configure(yscrollcommand=scrollbar.set)
 
     def _browse_meet(self):
@@ -121,14 +102,6 @@ class OptimizerApp:
         if path:
             self.meet_path.set(path)
 
-    def _browse_rankings(self):
-        path = filedialog.askopenfilename(
-            title="Choose a rankings CSV",
-            filetypes=[("CSV files", "*.csv"), ("All files", "*.*")],
-        )
-        if path:
-            self.rankings_path.set(path)
-
     def _run(self):
         meet_path = self.meet_path.get().strip()
         if not meet_path:
@@ -136,7 +109,7 @@ class OptimizerApp:
             return
 
         try:
-            result = optimize_meet(meet_path, self.rankings_path.get().strip() or None)
+            result = optimize_meet(meet_path)
         except (OSError, ValueError) as error:
             messagebox.showerror("Could not optimize lineup", str(error))
             return

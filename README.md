@@ -19,12 +19,12 @@ To use the desktop GUI, run:
 python3 gui.py
 ```
 
-Choose a meet CSV, optionally choose a rankings CSV, and select **Optimize lineup** to see the final lineup and penalty.
+Choose a meet CSV and select **Optimize lineup** to see the final lineup and penalty. The GUI uses the penalties and eligibility in the meet file.
 
 To use event rankings as penalties, provide a meet CSV and a separate rankings CSV:
 
 ```
-python3 demo.py data/sample_meet.csv --rankings data/sample_meet_rankings.csv
+python3 demo.py data/sample_meet.csv --rankings path/to/rankings.csv
 ```
 
 The rankings CSV needs `swimmer`, `event`, and `rank` columns, for example:
@@ -39,13 +39,6 @@ Quinn,100 BK,1
 Ranks are 1-based: rank 1 becomes penalty 0, rank 2 becomes penalty 1, and so on. Tied ranks receive the same penalty. The meet CSV still supplies the event list, spots, roster, and injuries; its existing penalty values are replaced. A swimmer/event omitted from the rankings CSV is not eligible for that event. Swimmer and event names must exactly match the meet CSV. Injuries in the meet CSV remain in effect, and ranked entries for injured swimmers are ignored.
 
 The rankings CSV is supplied by the user; the program does not connect to SwimCloud or USA Swimming.
-
-Sample rankings files are included for both example meets:
-
-- `data/writeup_rankings.csv` goes with `data/writeup_example.csv`
-- `data/sample_meet_rankings.csv` goes with `data/sample_meet.csv`
-
-In the GUI, select the matching rankings CSV in the optional rankings field to try one of these examples.
 
 ## Files
 

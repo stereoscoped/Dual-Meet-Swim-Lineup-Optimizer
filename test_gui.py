@@ -33,25 +33,6 @@ class OptimizerGuiTests(unittest.TestCase):
         self.assertIn("Total penalty: 0", result)
         self.assertIn("All hard constraints satisfied: True", result)
 
-    def test_rankings_csv_is_applied(self):
-        meet_path = self.write_meet(
-            "max_events,1\n"
-            "swimmer,50 FR\n"
-            "spots,1\n"
-            "A,9\n"
-            "B,0\n"
-        )
-        rankings_path = self.write_csv(
-            "rankings.csv",
-            "swimmer,event,rank\nA,50 FR,1\nB,50 FR,2\n",
-        )
-
-        result = optimize_meet(meet_path, rankings_path)
-
-        self.assertIn("Applied rank penalties to 2 swimmer-event entries.", result)
-        self.assertIn("A(0)", result)
-        self.assertIn("Total penalty: 0", result)
-
     def test_infeasible_meet_displays_eligibility_problem(self):
         meet_path = self.write_meet(
             "max_events,1\n"
